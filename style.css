@@ -1,0 +1,113 @@
+* {
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(255, 233, 106);
+    color: #000000;
+    margin: 0;
+    transition: filter 0.05s;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 0 0 30px 0;
+}
+
+#game {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+button {
+    margin: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(255, 233, 106);
+    color: rgb(0, 0, 0);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(90, 160, 170);
+}
+
+/* --- jumpscare / glitch effects --- */
+.glitch {
+    animation: glitchText 0.12s infinite;
+    color: #b00;
+}
+
+@keyframes glitchText {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, -1px); text-shadow: 2px 0 red; }
+    80% { transform: translate(1px, 1px); text-shadow: -2px 0 red; }
+    100% { transform: translate(0); }
+}
+
+body.glitchFlash {
+    animation: invertFlicker 0.08s steps(2, end) 5;
+}
+
+@keyframes invertFlicker {
+    0% { filter: invert(0); }
+    50% { filter: invert(1); }
+    100% { filter: invert(0); }
+}
+
+/* --- full screen jumpscare overlay --- */
+#jumpscareOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.glitch.big {
+    font-size: 64px;
+    color: #f00;
+    text-align: center;
+    padding: 0 20px;
+    animation: glitchTextHard 0.08s infinite;
+}
+
+@keyframes glitchTextHard {
+    0%   { transform: translate(0, 0); text-shadow: 3px 0 red, -3px 0 cyan; }
+    20%  { transform: translate(-4px, 2px); text-shadow: -3px 0 red, 3px 0 cyan; }
+    40%  { transform: translate(4px, -2px); text-shadow: 3px 0 cyan, -3px 0 red; }
+    60%  { transform: translate(-3px, -3px); text-shadow: -3px 0 red, 3px 0 lime; }
+    80%  { transform: translate(3px, 3px); text-shadow: 3px 0 lime, -3px 0 red; }
+    100% { transform: translate(0, 0); text-shadow: 3px 0 red, -3px 0 cyan; }
+}
+
+/* --- "you have no friends" flash --- */
+.flashLine {
+    animation: flashText 0.25s infinite;
+    font-weight: bold;
+}
+
+@keyframes flashText {
+    0%   { opacity: 1; color: #000; }
+    50%  { opacity: 0.2; color: #b00; }
+    100% { opacity: 1; color: #000; }
+}
